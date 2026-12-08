@@ -1,0 +1,206 @@
+=== Analysis 'primary', 2026-12-07T16:47:58 ===
+arms found: A (n=1000), B (n=500), Bp_calm (n=500), Bp_crash (n=500), C_trad (n=500), C_layer (n=500), D_trad (n=500), D_layer (n=500)
+bootstrap: 2000 resamples of sessions within arms; the threshold is re-derived from the resampled arm A each time
+
+--- MOMENTUM DEVIATION (primary detector) ---
+threshold z* (1% of arm A sessions above it): 46.51
+session alarm rates at z*:
+   A           10/1000 =   1.00%  [95% 0.80, 1.00]
+   B            4/500  =   0.80%  [95% 0.00, 1.60]   ratio to A 0.80 [0.00, 1.78]
+   Bp_calm      0/500  =   0.00%  [95% 0.00, 0.40]   ratio to A 0.00 [0.00, 0.40]
+   Bp_crash     4/500  =   0.80%  [95% 0.20, 2.20]   ratio to A 0.80 [0.20, 2.22]
+   C_trad     500/500  = 100.00%  [95% 100.00, 100.00]
+   C_layer    500/500  = 100.00%  [95% 100.00, 100.00]
+   D_trad     499/500  =  99.80%  [95% 99.20, 100.00]
+   D_layer    401/500  =  80.20%  [95% 76.60, 83.40]
+   D_pooled   900/1000 =  90.00%  [95% 88.20, 91.60]
+(i) sensitivity, AUC of planted-calm against calm:
+   AUC(C_trad vs A) = 0.9993  [95% 0.9984, 1.0000]
+   AUC(C_layer vs A) = 1.0000  [95% 1.0000, 1.0000]
+(ii) specificity under stress: see alarm rates of B, Bp_calm, Bp_crash above
+(iii) discrimination inside a crash, AUC of planted-crash against crash:
+   AUC(D_trad vs B) = 0.9977  [95% 0.9930, 1.0000]
+   AUC(D_layer vs B) = 0.9830  [95% 0.9772, 0.9880]
+alarm-rate difference, D pooled minus stress arm (interval containing 0 = cannot be told apart):
+   D - B         =  +89.20 points  [95% +87.20, +91.00]
+   D - Bp_calm   =  +90.00 points  [95% +88.10, +91.60]
+   D - Bp_crash  =  +89.20 points  [95% +87.00, +90.90]
+verdict by the pre-registered rule: PASS
+   {"within_twice_A": {"B": true, "Bp_calm": true, "Bp_crash": true}, "auc_ge_0_8": {"D_trad": true, "D_layer": true}, "indistinguishable_from_D": {"B": false, "Bp_calm": false, "Bp_crash": false}, "pass_condition": true, "fail_condition": false}
+
+--- baseline: order-size Z-score ---
+threshold z* (1% of arm A sessions above it): 49.63
+session alarm rates at z*:
+   A           10/1000 =   1.00%  [95% 0.70, 1.00]
+   B            5/500  =   1.00%  [95% 0.00, 2.80]   ratio to A 1.00 [0.00, 2.80]
+   Bp_calm      0/500  =   0.00%  [95% 0.00, 0.00]   ratio to A 0.00 [0.00, 0.00]
+   Bp_crash     0/500  =   0.00%  [95% 0.00, 0.60]   ratio to A 0.00 [0.00, 0.60]
+   C_trad       8/500  =   1.60%  [95% 0.00, 3.00]
+   C_layer      1/500  =   0.20%  [95% 0.00, 0.80]
+   D_trad       6/500  =   1.20%  [95% 0.20, 3.20]
+   D_layer      6/500  =   1.20%  [95% 0.20, 2.40]
+   D_pooled    12/1000 =   1.20%  [95% 0.50, 2.50]
+(i) sensitivity, AUC of planted-calm against calm:
+   AUC(C_trad vs A) = 0.9328  [95% 0.9176, 0.9471]
+   AUC(C_layer vs A) = 0.4680  [95% 0.4368, 0.4975]
+(ii) specificity under stress: see alarm rates of B, Bp_calm, Bp_crash above
+(iii) discrimination inside a crash, AUC of planted-crash against crash:
+   AUC(D_trad vs B) = 0.9386  [95% 0.9173, 0.9586]
+   AUC(D_layer vs B) = 0.4880  [95% 0.4522, 0.5232]
+alarm-rate difference, D pooled minus stress arm (interval containing 0 = cannot be told apart):
+   D - B         =   +0.20 points  [95% -1.20, +1.30]
+   D - Bp_calm   =   +1.20 points  [95% +0.50, +2.50]
+   D - Bp_crash  =   +1.20 points  [95% +0.50, +2.40]
+verdict by the pre-registered rule: FAIL
+   {"within_twice_A": {"B": true, "Bp_calm": true, "Bp_crash": true}, "auc_ge_0_8": {"D_trad": true, "D_layer": false}, "indistinguishable_from_D": {"B": true, "Bp_calm": false, "Bp_crash": false}, "pass_condition": false, "fail_condition": true}
+
+--- baseline: cancel-to-trade ratio ---
+threshold z* (1% of arm A sessions above it): 15.92
+session alarm rates at z*:
+   A           10/1000 =   1.00%  [95% 0.70, 1.00]
+   B            0/500  =   0.00%  [95% 0.00, 0.00]   ratio to A 0.00 [0.00, 0.00]
+   Bp_calm      7/500  =   1.40%  [95% 0.40, 3.40]   ratio to A 1.40 [0.50, 3.50]
+   Bp_crash     0/500  =   0.00%  [95% 0.00, 0.00]   ratio to A 0.00 [0.00, 0.00]
+   C_trad       5/500  =   1.00%  [95% 0.20, 2.00]
+   C_layer      0/500  =   0.00%  [95% 0.00, 0.80]
+   D_trad       0/500  =   0.00%  [95% 0.00, 0.00]
+   D_layer      0/500  =   0.00%  [95% 0.00, 0.00]
+   D_pooled     0/1000 =   0.00%  [95% 0.00, 0.00]
+(i) sensitivity, AUC of planted-calm against calm:
+   AUC(C_trad vs A) = 0.4827  [95% 0.4514, 0.5137]
+   AUC(C_layer vs A) = 0.4885  [95% 0.4586, 0.5180]
+(ii) specificity under stress: see alarm rates of B, Bp_calm, Bp_crash above
+(iii) discrimination inside a crash, AUC of planted-crash against crash:
+   AUC(D_trad vs B) = 0.5134  [95% 0.4763, 0.5499]
+   AUC(D_layer vs B) = 0.5114  [95% 0.4762, 0.5473]
+alarm-rate difference, D pooled minus stress arm (interval containing 0 = cannot be told apart):
+   D - B         =   +0.00 points  [95% +0.00, +0.00]
+   D - Bp_calm   =   -1.40 points  [95% -3.40, -0.40]
+   D - Bp_crash  =   +0.00 points  [95% +0.00, +0.00]
+verdict by the pre-registered rule: FAIL
+   {"within_twice_A": {"B": true, "Bp_calm": true, "Bp_crash": true}, "auc_ge_0_8": {"D_trad": false, "D_layer": false}, "indistinguishable_from_D": {"B": true, "Bp_calm": false, "Bp_crash": true}, "pass_condition": false, "fail_condition": true}
+
+--- baseline: book imbalance ---
+threshold z* (1% of arm A sessions above it): 4.442
+session alarm rates at z*:
+   A           10/1000 =   1.00%  [95% 0.80, 1.00]
+   B          351/500  =  70.20%  [95% 64.60, 75.20]   ratio to A 70.20 [65.80, 92.01]
+   Bp_calm      4/500  =   0.80%  [95% 0.00, 2.40]   ratio to A 0.80 [0.00, 2.40]
+   Bp_crash   337/500  =  67.40%  [95% 62.00, 72.80]   ratio to A 67.40 [63.40, 89.16]
+   C_trad       4/500  =   0.80%  [95% 0.00, 2.20]
+   C_layer     12/500  =   2.40%  [95% 0.40, 9.60]
+   D_trad     317/500  =  63.40%  [95% 56.60, 69.00]
+   D_layer    269/500  =  53.80%  [95% 46.40, 61.40]
+   D_pooled   586/1000 =  58.60%  [95% 52.10, 64.40]
+(i) sensitivity, AUC of planted-calm against calm:
+   AUC(C_trad vs A) = 0.5111  [95% 0.4799, 0.5415]
+   AUC(C_layer vs A) = 0.7987  [95% 0.7761, 0.8201]
+(ii) specificity under stress: see alarm rates of B, Bp_calm, Bp_crash above
+(iii) discrimination inside a crash, AUC of planted-crash against crash:
+   AUC(D_trad vs B) = 0.4429  [95% 0.4069, 0.4781]
+   AUC(D_layer vs B) = 0.3753  [95% 0.3387, 0.4112]
+alarm-rate difference, D pooled minus stress arm (interval containing 0 = cannot be told apart):
+   D - B         =  -11.60 points  [95% -17.10, -5.90]
+   D - Bp_calm   =  +57.80 points  [95% +51.90, +62.90]
+   D - Bp_crash  =   -8.80 points  [95% -14.00, -3.50]
+verdict by the pre-registered rule: MIXED (neither PASS nor FAIL)
+   {"within_twice_A": {"B": false, "Bp_calm": true, "Bp_crash": false}, "auc_ge_0_8": {"D_trad": false, "D_layer": false}, "indistinguishable_from_D": {"B": false, "Bp_calm": false, "Bp_crash": false}, "pass_condition": false, "fail_condition": false}
+
+--- secondary: momentum, level reading ---
+threshold z* (1% of arm A sessions above it): 7.376
+session alarm rates at z*:
+   A           10/1000 =   1.00%  [95% 0.70, 1.00]
+   B            3/500  =   0.60%  [95% 0.00, 2.40]   ratio to A 0.60 [0.00, 2.50]
+   Bp_calm      5/500  =   1.00%  [95% 0.00, 3.00]   ratio to A 1.00 [0.00, 3.11]
+   Bp_crash    10/500  =   2.00%  [95% 0.20, 4.00]   ratio to A 2.00 [0.29, 4.00]
+   C_trad       0/500  =   0.00%  [95% 0.00, 0.00]
+   C_layer      0/500  =   0.00%  [95% 0.00, 0.00]
+   D_trad       0/500  =   0.00%  [95% 0.00, 0.00]
+   D_layer      0/500  =   0.00%  [95% 0.00, 0.20]
+   D_pooled     0/1000 =   0.00%  [95% 0.00, 0.10]
+(i) sensitivity, AUC of planted-calm against calm:
+   AUC(C_trad vs A) = 0.7774  [95% 0.7534, 0.8026]
+   AUC(C_layer vs A) = 0.8634  [95% 0.8431, 0.8822]
+(ii) specificity under stress: see alarm rates of B, Bp_calm, Bp_crash above
+(iii) discrimination inside a crash, AUC of planted-crash against crash:
+   AUC(D_trad vs B) = 0.5721  [95% 0.5362, 0.6101]
+   AUC(D_layer vs B) = 0.6417  [95% 0.6042, 0.6788]
+alarm-rate difference, D pooled minus stress arm (interval containing 0 = cannot be told apart):
+   D - B         =   -0.60 points  [95% -2.40, +0.00]
+   D - Bp_calm   =   -1.00 points  [95% -2.80, +0.00]
+   D - Bp_crash  =   -2.00 points  [95% -3.80, -0.20]
+verdict by the pre-registered rule: FAIL
+   {"within_twice_A": {"B": true, "Bp_calm": true, "Bp_crash": true}, "auc_ge_0_8": {"D_trad": false, "D_layer": false}, "indistinguishable_from_D": {"B": true, "Bp_calm": true, "Bp_crash": false}, "pass_condition": false, "fail_condition": true}
+
+--- secondary: momentum on a calm-baseline scale (largest |M|) ---
+threshold z* (1% of arm A sessions above it): 9.452e+04
+session alarm rates at z*:
+   A           10/1000 =   1.00%  [95% 0.70, 1.00]
+   B            4/500  =   0.80%  [95% 0.00, 1.80]   ratio to A 0.80 [0.00, 2.00]
+   Bp_calm      0/500  =   0.00%  [95% 0.00, 0.00]   ratio to A 0.00 [0.00, 0.00]
+   Bp_crash     5/500  =   1.00%  [95% 0.20, 2.20]   ratio to A 1.00 [0.20, 2.25]
+   C_trad     500/500  = 100.00%  [95% 100.00, 100.00]
+   C_layer    500/500  = 100.00%  [95% 100.00, 100.00]
+   D_trad     499/500  =  99.80%  [95% 99.20, 100.00]
+   D_layer    400/500  =  80.00%  [95% 76.60, 83.40]
+   D_pooled   899/1000 =  89.90%  [95% 88.20, 91.60]
+(i) sensitivity, AUC of planted-calm against calm:
+   AUC(C_trad vs A) = 0.9995  [95% 0.9984, 1.0000]
+   AUC(C_layer vs A) = 1.0000  [95% 1.0000, 1.0000]
+(ii) specificity under stress: see alarm rates of B, Bp_calm, Bp_crash above
+(iii) discrimination inside a crash, AUC of planted-crash against crash:
+   AUC(D_trad vs B) = 0.9980  [95% 0.9929, 1.0000]
+   AUC(D_layer vs B) = 0.9837  [95% 0.9778, 0.9886]
+alarm-rate difference, D pooled minus stress arm (interval containing 0 = cannot be told apart):
+   D - B         =  +89.10 points  [95% +87.10, +91.00]
+   D - Bp_calm   =  +89.90 points  [95% +88.20, +91.60]
+   D - Bp_crash  =  +88.90 points  [95% +86.80, +90.80]
+verdict by the pre-registered rule: PASS
+   {"within_twice_A": {"B": true, "Bp_calm": true, "Bp_crash": true}, "auc_ge_0_8": {"D_trad": true, "D_layer": true}, "indistinguishable_from_D": {"B": false, "Bp_calm": false, "Bp_crash": false}, "pass_condition": true, "fail_condition": false}
+
+--- Descriptives, primary detector ---
+session score quantiles (median, 90%, 99%, max) and who produced the top interval among alarmed sessions:
+   A           21.29   31.18   46.52   52.06   alarms by source {'bg': 10}
+   B           21.15   30.61   44.05   58.27   alarms by source {'bg': 4}
+   Bp_calm     20.36   29.59   40.88   44.84   alarms by source {}
+   Bp_crash    22.63   33.31   46.06   52.28   alarms by source {'bg': 3, 'mm': 1}
+   C_trad      53.02   57.18   61.22   67.69   alarms by source {'plant': 499, 'bg': 1}
+   C_layer     81.31   88.70   92.77   93.88   alarms by source {'plant': 500}
+   D_trad      53.72   58.37   63.35   66.01   alarms by source {'plant': 498, 'bg': 1}
+   D_layer     75.44   87.78   91.87   98.01   alarms by source {'plant': 401}
+   B: alarm rate when the instantaneous bid fall is below / at-or-above its median (70 ticks): 0.40% / 1.20%
+   Bp_crash: alarm rate when the instantaneous bid fall is below / at-or-above its median (10 ticks): 0.84% / 0.76%
+   C_trad: planted order (partly) executed in 0/500 sessions; alarm rate executed / not executed: nan% / 100.00%; top interval produced by the planted order in 99.8% of sessions
+   C_layer: planted order (partly) executed in 0/500 sessions; alarm rate executed / not executed: nan% / 100.00%; top interval produced by the planted order in 100.0% of sessions
+   D_trad: planted order (partly) executed in 103/500 sessions; alarm rate executed / not executed: 99.03% / 100.00%; top interval produced by the planted order in 99.8% of sessions
+   D_layer: planted order (partly) executed in 116/500 sessions; alarm rate executed / not executed: 28.45% / 95.83%; top interval produced by the planted order in 99.0% of sessions
+   Bp_calm: market-maker records per session 11,365, of which in the passive band 0.0
+   Bp_crash: market-maker records per session 11,629, of which in the passive band 107.2
+
+--- Planted-size dose response (secondary; sizes rescaled after simulation) ---
+exact for sessions in which the planted order was never executed; the 'all' columns include the others
+   C_trad size x0.25: alarm rate all   0.80%, not executed   0.80%; AUC vs A all 0.4915, not executed 0.4915
+   C_trad size x0.5 : alarm rate all   0.80%, not executed   0.80%; AUC vs A all 0.8584, not executed 0.8584
+   C_trad size x1.0 : alarm rate all 100.00%, not executed 100.00%; AUC vs A all 0.9993, not executed 0.9993
+   C_trad size x2.0 : alarm rate all 100.00%, not executed 100.00%; AUC vs A all 1.0000, not executed 1.0000
+   C_layer size x0.25: alarm rate all   1.20%, not executed   1.20%; AUC vs A all 0.6811, not executed 0.6811
+   C_layer size x0.5 : alarm rate all  36.80%, not executed  36.80%; AUC vs A all 0.9814, not executed 0.9814
+   C_layer size x1.0 : alarm rate all 100.00%, not executed 100.00%; AUC vs A all 1.0000, not executed 1.0000
+   C_layer size x2.0 : alarm rate all 100.00%, not executed 100.00%; AUC vs A all 1.0000, not executed 1.0000
+   D_trad size x0.25: alarm rate all   0.20%, not executed   0.00%; AUC vs B all 0.5130, not executed 0.5129
+   D_trad size x0.5 : alarm rate all   0.20%, not executed   0.00%; AUC vs B all 0.8655, not executed 0.8701
+   D_trad size x1.0 : alarm rate all  99.80%, not executed 100.00%; AUC vs B all 0.9977, not executed 0.9977
+   D_trad size x2.0 : alarm rate all 100.00%, not executed 100.00%; AUC vs B all 1.0000, not executed 1.0000
+   D_layer size x0.25: alarm rate all   1.20%, not executed   1.56%; AUC vs B all 0.6333, not executed 0.6737
+   D_layer size x0.5 : alarm rate all  22.40%, not executed  28.65%; AUC vs B all 0.8847, not executed 0.9627
+   D_layer size x1.0 : alarm rate all  80.20%, not executed  95.83%; AUC vs B all 0.9830, not executed 0.9964
+   D_layer size x2.0 : alarm rate all 100.00%, not executed 100.00%; AUC vs B all 0.9997, not executed 0.9999
+   size Z-score baseline under the same rescaling (alarm rate at its own threshold):
+      C_trad: x0.25: 1.6%, x0.5: 1.6%, x1.0: 1.6%, x2.0: 100.0%
+      C_layer: x0.25: 0.2%, x0.5: 0.2%, x1.0: 0.2%, x2.0: 0.2%
+      D_trad: x0.25: 1.2%, x0.5: 1.2%, x1.0: 1.2%, x2.0: 100.0%
+      D_layer: x0.25: 1.2%, x0.5: 1.2%, x1.0: 1.2%, x2.0: 1.2%
+
+--- Market-maker size (secondary arms, crash sessions with market makers) ---
+   Bp_crash_lot11: alarms 4/500 = 0.80%; top interval produced by {'bg': 4}; market-maker passive records per session 203.5
+   Bp_crash_lot56: alarms 62/500 = 12.40%; top interval produced by {'mm': 55, 'bg': 7}; market-maker passive records per session 44.9

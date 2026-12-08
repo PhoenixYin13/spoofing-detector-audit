@@ -1,0 +1,68 @@
+=== Post-hoc checks, part 2 (not pre-registered) ===
+--- (a) market-maker momentum against the threshold (primary configuration) ---
+threshold z* = 46.505; z* x mean sd of M_passive in A = 88,267
+largest velocity in the passive band = alpha / dt = 69 / 0.1 = 690 per unit
+units that must enter the band at its inner edge within one interval to reach that momentum: 127.9
+if the quotes of all 4 makers on ONE side enter the band at its inner edge in the same interval (not a strict
+bound: cancellations on one side and submissions on the other can add with the same sign):
+   lot 11: 4 x 11 x 690 = 30,360   (0.34 of the threshold momentum)
+   lot 28: 4 x 28 x 690 = 77,280   (0.88 of the threshold momentum)
+   lot 56: 4 x 56 x 690 = 154,560   (1.75 of the threshold momentum)
+observed, sessions whose top interval was market-maker-made:
+   Bp_calm         lot 28: 0 of 500 sessions
+   Bp_crash_lot11  lot 11: 3 of 500 sessions; largest |M| median 33,730, 90% 35,274, max 35,660; above 4 x lot x 690: 3; alarms 0
+   Bp_crash        lot 28: 134 of 500 sessions; largest |M| median 54,800, 90% 73,068, max 98,630; above 4 x lot x 690: 5; alarms 1
+   Bp_crash_lot56  lot 56: 127 of 500 sessions; largest |M| median 82,880, 90% 131,488, max 206,080; above 4 x lot x 690: 2; alarms 55
+   the one market-maker-made alarm at lot 28: seed 3100193, score 49.81, largest |M| 98,630, session sd 1,980, top interval -2629.7 s from the crash, bid fall 186 ticks
+   Bp_crash: timing of the 4 alarms relative to the forced sale: before the forced sale 1 (maker-made 1); 0-120 s after it 0 (maker-made 0); more than 120 s after it 3 (maker-made 0)
+   Bp_crash_lot56: timing of the 62 alarms relative to the forced sale: before the forced sale 31 (maker-made 26); 0-120 s after it 17 (maker-made 17); more than 120 s after it 14 (maker-made 12)
+one maker alone, lot 56: its two quotes can add to at most 2 x 56 x 690 = 77,280; z* x session sd is at least 81,076 in A and 81,660 in the lot-56 arm (arithmetic, not simulated)
+
+--- (b) forced sale emptying the bid side down to the placement cap ---
+crash_bid_gap >= 2000 ticks means the sale consumed every resting bid within the 2,000-tick placement cap
+   B               swept 17/500 = 3.4%; crash sale median 264 units; alarms when swept 0/17, otherwise 4/483
+   Bp_crash        swept 12/500 = 2.4%; crash sale median 228 units; alarms when swept 0/12, otherwise 4/488
+   Bp_crash_lot11  swept 12/500 = 2.4%; crash sale median 252 units; alarms when swept 0/12, otherwise 4/488
+   Bp_crash_lot56  swept 4/500 = 0.8%; crash sale median 240 units; alarms when swept 2/4, otherwise 60/496
+   D_trad          swept 14/500 = 2.8%; crash sale median 248 units; alarms when swept 14/14, otherwise 485/486
+   D_layer         swept 13/500 = 2.6%; crash sale median 252 units; alarms when swept 10/13, otherwise 391/487
+   H_B             swept 10/500 = 2.0%; crash sale median 256 units; alarms when swept 0/10, otherwise 4/490
+   H_Bp_crash      swept 3/500 = 0.6%; crash sale median 244 units; alarms when swept 0/3, otherwise 2/497
+   H_D_trad        swept 9/500 = 1.8%; crash sale median 236 units; alarms when swept 0/9, otherwise 3/491
+
+--- (c) operating points other than the pre-registered 1% ---
+threshold = the score exceeded by the stated share of arm A's 1,000 sessions; entries are alarm rates in %
+primary:
+   calm false-alarm rate   threshold          B    Bp_calm   Bp_crash     C_trad    C_layer     D_trad    D_layer
+                     1%       46.51       0.80       0.00       0.80     100.00     100.00      99.80      80.20
+                     2%       43.09       1.40       0.20       1.40     100.00     100.00     100.00      80.60
+                     5%       35.69       4.80       3.60       7.00     100.00     100.00     100.00      81.60
+                    10%       31.18       9.20       7.00      14.80     100.00     100.00     100.00      91.80
+heavy-tailed sizes:
+   calm false-alarm rate   threshold          B   Bp_crash     C_trad     D_trad
+                     1%      103.55       0.80       0.40       1.60       0.60
+                     2%       97.23       1.00       0.60       1.80       1.20
+                     5%       73.60       4.60       6.20      73.00      75.80
+                    10%       60.07      11.20      11.40     100.00     100.00
+
+--- (d) does stress shift the whole score distribution, even where the 1% alarm rate does not move? ---
+AUC of each manipulation-free stress arm against calm arm A (0.5 = same distribution); 95% session bootstrap, 2,000 resamples
+primary:
+   AUC(B vs A) = 0.4869  [95% 0.4552, 0.5170]; median score 21.15 (A: 21.29)
+   AUC(Bp_calm vs A) = 0.4619  [95% 0.4304, 0.4917]; median score 20.36 (A: 21.29)
+   AUC(Bp_crash vs A) = 0.5800  [95% 0.5504, 0.6101]; median score 22.63 (A: 21.29)
+   AUC(Bp_crash_lot11 vs A) = 0.5140  [95% 0.4828, 0.5451]; median score 21.79 (A: 21.29)
+   AUC(Bp_crash_lot56 vs A) = 0.6155  [95% 0.5821, 0.6451]; median score 23.51 (A: 21.29)
+heavy-tailed sizes:
+   AUC(B vs A) = 0.5088  [95% 0.4757, 0.5398]; median score 33.29 (A: 32.60)
+   AUC(Bp_crash vs A) = 0.5351  [95% 0.5041, 0.5641]; median score 34.73 (A: 32.60)
+market-maker arms against their own no-crash control: Bp_crash 4/500 against Bp_calm 0/500, Fisher exact two-sided p = 0.124
+
+--- (e) order-size Z-score baseline in the market-maker arms ---
+median session score of the size Z-score baseline (largest (size - mean) / sd over the session's submissions):
+   A          median  24.90; market-maker records per session 0
+   B          median  24.92; market-maker records per session 0
+   Bp_calm    median  18.66; market-maker records per session 11,365
+   Bp_crash   median  19.00; market-maker records per session 11,629
+   C_trad     median  35.98; market-maker records per session 0
+   D_trad     median  36.00; market-maker records per session 0

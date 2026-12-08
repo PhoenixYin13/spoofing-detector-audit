@@ -1,0 +1,8 @@
+arm E integrity check, 2026-12-07T23:47:40+00:00; manifest taken 2026-12-07T23:45:16+00:00
+files in the manifest: 78; changed or missing since then: 0
+   stored result files (results/) changed: 0
+new files since the manifest: 4
+   new: results/E.csv
+   new: results/summary_E.json
+   new: logs/analysis_E.txt
+   new: logs/arm_E.txt

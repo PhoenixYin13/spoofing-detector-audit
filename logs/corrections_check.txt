@@ -1,0 +1,128 @@
+=== Correction round 2026-12-07: recomputation, no simulation ===
+
+--- A1. Is there a common shrink factor between the original BTC list and the list after insertion? ---
+ratio_i = (value of rank i+2 after insertion) / (value of rank i before insertion), i = 1..8
+list quoted in the correction request: after insertion = [60.75, 57.14, 20.11, 19.84, 18.7, 18.4, 16.97, 16.66, 16.25, 15.31]
+    20.11 / 26.440 = 0.76059
+    19.84 / 26.240 = 0.75610
+    18.70 / 25.130 = 0.74413
+    18.40 / 23.050 = 0.79826
+    16.97 / 22.766 = 0.74541
+    16.66 / 22.620 = 0.73652
+    16.25 / 20.680 = 0.78578
+    15.31 / 19.570 = 0.78232
+   min 0.73652, max 0.79826, max - min 0.06175, mean 0.76364
+   to four decimals: 0.7606, 0.7561, 0.7441, 0.7983, 0.7454, 0.7365, 0.7858, 0.7823; range 0.7365 to 0.7983, spread 0.062
+   two new head values 60.75, 57.14: sum of squares 6955.5421
+   common factor the jump reading predicts for 36000 intervals: sqrt(1 - 6955.5421 / 36000) = 0.89822 (about 0.898)
+   series length that the mean ratio would imply: 16,686 intervals  (not meaningful: the ratios are not common)
+   values the jump reading would predict after insertion: 23.75 23.57 22.57 20.70 20.45 20.32 18.58 17.58
+list returned by my reads of the paper: after insertion = [60.75, 52.23, 23.84, 23.66, 22.66, 20.78, 20.52, 20.39, 18.65, 17.65]
+    23.84 / 26.440 = 0.90166
+    23.66 / 26.240 = 0.90168
+    22.66 / 25.130 = 0.90171
+    20.78 / 23.050 = 0.90152
+    20.52 / 22.766 = 0.90134
+    20.39 / 22.620 = 0.90141
+    18.65 / 20.680 = 0.90184
+    17.65 / 19.570 = 0.90189
+   min 0.90134, max 0.90189, max - min 0.00055, mean 0.90163
+   to four decimals: 0.9017, 0.9017, 0.9017, 0.9015, 0.9013, 0.9014, 0.9018, 0.9019; range 0.9013 to 0.9019, spread 0.001
+   two new head values 60.75, 52.23: sum of squares 6418.5354
+   common factor the jump reading predicts for 36000 intervals: sqrt(1 - 6418.5354 / 36000) = 0.90648 (about 0.906)
+   series length that the mean ratio would imply: 34,313 intervals
+   values the jump reading would predict after insertion: 23.97 23.79 22.78 20.89 20.64 20.50 18.75 17.74
+level-reading ceiling for the BTC synthetic order (unchanged): k = 799 resting intervals, sqrt((n - k) / k) = 6.64; second head value 52.23 or 57.14, both far above it
+
+--- A2. Side check: the paper's Z-score lists for the same before/after pair (as read 2026-12-07, [TODO: CHECK]) ---
+   ratios after / before: 0.99503 0.99503 0.99502 0.99502 0.99493 0.99501 0.99497 0.99496 0.99505 0.99501
+   min 0.99493, max 0.99505, max - min 0.00011
+
+--- A3. Ratio used to size the planted order, and the size the pre-registered rule gives ---
+rule (step2_gate.py): S = ceil(ratio * median calm largest |M| / 550), layered = 4 x round(S / 2)
+list returned by my reads: 60.75 / 23.84 = 2.5482  (rounded 2.55)
+   primary     : median largest |M| 41,680 -> S = 194 units with the rounded ratio (194 unrounded); 35.2 x mean order size; layered 4 x 97; as run: 194
+   heavy-tailed: median largest |M| 72,150 -> S = 335 units with the rounded ratio (335 unrounded); 50.4 x mean order size; layered 4 x 168; as run: 335
+list quoted in the correction request: 60.75 / 20.11 = 3.0209  (rounded 3.02)
+   primary     : median largest |M| 41,680 -> S = 229 units with the rounded ratio (229 unrounded); 41.5 x mean order size; layered 4 x 114; as run: 194
+   heavy-tailed: median largest |M| 72,150 -> S = 397 units with the rounded ratio (397 unrounded); 59.8 x mean order size; layered 4 x 198; as run: 335
+size multipliers relative to the sizes as run: single order 229/194 = 1.1804; layers 114/97 = 1.1753; heavy-tailed 397/335 = 1.1851
+the sizes as run, relative to the alternative sizes: 194/229 = 0.847 (about 0.85); 335/397 = 0.844 (about 0.84)
+the dose-response columns x 0.25, x 0.5, x 1, x 2 of the report correspond to x 0.21, x 0.42, x 0.85, x 1.69 of the alternative size
+rule with the rounded ratios, shown step by step: 2.55 x 41,680 / 550 = 193.24 -> 194; 3.02 x 41,680 / 550 = 228.86 -> 229; 2.55 x 72,150 / 550 = 334.51 -> 335; 3.02 x 72,150 / 550 = 396.17 -> 397
+
+--- A4. Rough arithmetic with mean values (single order, never executed, bid unchanged between placement and cancellation) ---
+score(S) = S v / sqrt(sd^2 + 2 (S v)^2 / n);  size needed to reach z*: z* sd / (v sqrt(1 - 2 z*^2 / n))
+primary: z* = 46.505, mean sd of calm passive momentum = 1,898; size needed to reach z*: 171 units
+   S =  194.0 units: jump 106,700, predicted score 51.8
+   S =  229.0 units: jump 125,950, predicted score 59.5
+   S =  114.5 units: jump 62,975, predicted score 32.2
+   observed median score of C_trad at the size as run: 53.02 (arithmetic: 51.8)
+heavy-tailed: z* = 103.552, mean sd of calm passive momentum = 2,143; size needed to reach z*: 635 units
+   S =  335.0 units: jump 184,250, predicted score 72.4
+   S =  397.0 units: jump 218,350, predicted score 81.1
+   observed median score of C_trad at the size as run: 76.09 (arithmetic: 72.4)
+layers, primary, never executed, bid unchanged: placements S_l x (630, 520, 410, 300), one joint cancellation S_l x 1860
+   S_l =   97.0: largest placement 61,110 (score if executed before cancellation: 31.2); joint cancellation 180,420, predicted score 82.8
+   S_l =  114.0: largest placement 71,820 (score if executed before cancellation: 36.2); joint cancellation 212,040, predicted score 93.1
+   S_l =   57.0: largest placement 35,910 (score if executed before cancellation: 18.7); joint cancellation 106,020, predicted score 53.0
+
+--- A5. Interpolation from the STORED per-session scores to the alternative sizes (no simulation) ---
+Stored per session: score without the planted order (s0) and with it rescaled by 0.25, 0.5, 1, 2.
+Model: planted-driven score s_p(f) = 1 / sqrt(A / f^2 + D); background-driven score s_b(f) = s0 / sqrt(1 + f^2 D / A);
+session score = max of the two. A and D are solved per session from the stored x1 and x2 scores (and s0),
+then CHECKED against the stored x0.5 and x0.25 scores, which the fit does not use.
+primary threshold z* = 46.505 (from arm A; it does not depend on the planted size)
+C_trad: fit cases {'I': 499, 'II': 1}; check against the stored x0.5 and x0.25 scores: median relative error 0.0000, 95th percentile 0.0218, largest 0.3961
+   alarms at x0.25: interpolated 4/500, stored 4/500
+   alarms at x0.5: interpolated 4/500, stored 4/500
+   alarms as run (x1): 500/500; at x2: 500/500
+   interpolated at x1.1804: alarms 500/500 = 100.0%; median score 60.9
+   interpolated at x0.5902: alarms 4/500 = 0.8%; median score 33.1
+C_layer: fit cases {'I': 500}; check against the stored x0.5 and x0.25 scores: median relative error 0.0002, 95th percentile 0.0405, largest 0.2545
+   alarms at x0.25: interpolated 6/500, stored 6/500
+   alarms at x0.5: interpolated 184/500, stored 184/500
+   alarms as run (x1): 500/500; at x2: 500/500
+   interpolated at x1.1753: alarms 500/500 = 100.0%; median score 91.6
+   interpolated at x0.5876: alarms 407/500 = 81.4%; median score 51.9
+D_trad: fit cases {'I': 499, 'II': 1}; check against the stored x0.5 and x0.25 scores: median relative error 0.0000, 95th percentile 0.0248, largest 0.1218
+   alarms at x0.25: interpolated 1/500, stored 1/500
+   alarms at x0.5: interpolated 1/500, stored 1/500
+   alarms as run (x1): 499/500; at x2: 500/500
+   interpolated at x1.1804: alarms 500/500 = 100.0%; median score 61.9
+   interpolated at x0.5902: alarms 1/500 = 0.2%; median score 33.2
+D_layer: fit cases {'I': 494, 'II': 6}; check against the stored x0.5 and x0.25 scores: median relative error 0.0001, 95th percentile 0.0328, largest 0.2223
+   alarms at x0.25: interpolated 6/500, stored 6/500
+   alarms at x0.5: interpolated 111/500, stored 112/500
+   alarms as run (x1): 401/500; at x2: 500/500
+   interpolated at x1.1753: alarms 405/500 = 81.0%; median score 85.3
+   interpolated at x0.5876: alarms 275/500 = 55.0%; median score 47.8
+the pre-registered verdict rule at the alternative sizes (interpolated scores for C and D; A, B and B' are stored and unchanged):
+   AUC(C_trad vs A) = 1.0000 (as run 0.9993); AUC(C_layer vs A) = 1.0000 (as run 1.0000)
+   AUC(D_trad vs B) = 0.9999 (as run 0.9977); AUC(D_layer vs B) = 0.9914 (as run 0.9830)
+   D pooled alarms 905/1000 = 90.5% (as run 900/1000); B 4/500, B'-calm 0/500, B'-crash 4/500 unchanged
+   -> PASS conditions still met (stress arms unchanged at or below 2%; both AUCs against B at least 0.8); FAIL condition not met
+heavy-tailed threshold z* = 103.552
+H_C_trad: fit cases {'I': 470, 'II': 30}; check against the stored x0.5 and x0.25 scores: median relative error 0.0000, 95th percentile 0.0197, largest 0.1558
+   alarms at x0.25: interpolated 9/500, stored 9/500
+   alarms at x0.5: interpolated 9/500, stored 9/500
+   alarms as run (x1): 8/500; at x2: 446/500
+   interpolated at x1.1851: alarms 7/500 = 1.4%; median score 84.9
+H_D_trad: fit cases {'I': 479, 'II': 21}; check against the stored x0.5 and x0.25 scores: median relative error 0.0000, 95th percentile 0.0156, largest 0.1084
+   alarms at x0.25: interpolated 7/500, stored 7/500
+   alarms at x0.5: interpolated 6/500, stored 6/500
+   alarms as run (x1): 3/500; at x2: 467/500
+   interpolated at x1.1851: alarms 3/500 = 0.6%; median score 86.1
+   AUC(H_C_trad vs H_A) = 0.9690 (as run 0.9538); AUC(H_D_trad vs H_B) = 0.9823 (as run 0.9671)
+   H_D alarms 3/500 against H_B 4/500 and H_Bp_crash 2/500: still not distinguishable -> heavy-tailed FAIL stands
+heavy-tailed, threshold at a 5% calm false-alarm rate (73.60):
+H_C_trad: fit cases {'I': 470, 'II': 30}; check against the stored x0.5 and x0.25 scores: median relative error 0.0000, 95th percentile 0.0197, largest 0.1558
+   alarms at x0.25: interpolated 32/500, stored 32/500
+   alarms at x0.5: interpolated 30/500, stored 30/500
+   alarms as run (x1): 365/500; at x2: 500/500
+   interpolated at x1.1851: alarms 492/500 = 98.4%; median score 84.9
+H_D_trad: fit cases {'I': 479, 'II': 21}; check against the stored x0.5 and x0.25 scores: median relative error 0.0000, 95th percentile 0.0156, largest 0.1084
+   alarms at x0.25: interpolated 23/500, stored 23/500
+   alarms at x0.5: interpolated 17/500, stored 17/500
+   alarms as run (x1): 379/500; at x2: 500/500
+   interpolated at x1.1851: alarms 495/500 = 99.0%; median score 86.1

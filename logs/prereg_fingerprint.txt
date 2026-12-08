@@ -1,0 +1,2 @@
+PRE_REG_SPOOF.md sha256[:16] 6ee91fd0468a74b4
+pre-registration fingerprint taken 2026-12-07T21:08:30Z, before the first arm run

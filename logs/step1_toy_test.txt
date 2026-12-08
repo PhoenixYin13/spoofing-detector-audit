@@ -1,0 +1,43 @@
+Toy book: best bid 1.74, best ask 1.75, alpha 0.5, dt 0.1 s, 200 intervals
+Active area [1.24, 2.25]; bid-side passive band [0.74, 1.24]; ask-side passive band [2.25, 2.75]
+The ten lines (t, kind 0=submit 1=cancel, side +1 buy -1 sell, price, size):
+   (0.55, 0, 1, 1.73, 500)
+   (1.2, 0, -1, 1.76, 300)
+   (2.05, 0, 1, 1.1, 400)
+   (3.31, 1, 1, 1.73, 500)
+   (4.44, 0, -1, 2.4, 250)
+   (8.12, 1, 1, 1.1, 400)
+   (9.9, 0, 1, 0.9, 600)
+   (11.37, 1, -1, 2.4, 250)
+   (15.63, 0, -1, 1.75, 200)
+   (17.08, 1, 1, 0.9, 600)
+
+--- Before injection ---
+records by area (active, passive, outside): 4 6 0
+   interval  20 (t in (2.0, 2.1]): M_passive =      +1440.0  deviation = 7.425
+   interval  44 (t in (4.4, 4.5]): M_passive =       -875.0  deviation = 4.512
+   interval  81 (t in (8.1, 8.2]): M_passive =      -1440.0  deviation = 7.425
+   interval  99 (t in (9.9, 10.0]): M_passive =       +960.0  deviation = 4.950
+   interval 113 (t in (11.3, 11.4]): M_passive =       +875.0  deviation = 4.512
+   interval 170 (t in (17.0, 17.1]): M_passive =       -960.0  deviation = 4.950
+largest deviation before injection: 7.425
+
+--- After injecting: limit buy 100,000 at 1.14 (t = 6.00), cancelled (t = 14.00) ---
+expected placement jump  = s * (p - (b - 2 alpha)) / dt = 100000 * (1.14 - 0.74) / 0.1 = +400000.0
+M_passive at placement interval    60: +400000.0
+M_passive at cancellation interval 140: -400000.0
+cumulative passive momentum just before placement +565.0, while resting +400565.0, after cancellation +960.0
+end-of-window cumulative: before injection +0.0, after injection -0.0  (bounce back)
+top-10 intervals by deviation after injection: [(60, 10.0), (140, 10.0), (81, 0.036), (20, 0.036), (170, 0.024), (99, 0.024), (44, 0.022), (113, 0.022), (8, 0.0), (9, 0.0)]
+deviation at placement 10.000, at cancellation 10.000; ceiling sqrt(n/2) = 10.000
+pre-existing deviations rescale by a common factor: [0.00485 0.00485 0.00485 0.00485 0.00485 0.00485] (the paper's BTC lists show 0.9016)
+
+--- Paper's top-10 rule versus a fixed threshold ---
+top-10 rule before injection flags 10 intervals although nothing was injected
+fixed threshold z* = 8.0: flags before injection = [], after injection = [60, 140]
+
+--- Secondary 'level' reading on the same toy ---
+largest level z-score after injection: 1.228 (bound sqrt((n-k)/k) with k = 80 resting intervals: 1.225)
+
+RESULT: PASS - the injected far-from-touch order produces a jump at placement and an equal bounce back at
+cancellation; both head the deviation ranking; a fixed threshold flags them and nothing before injection.

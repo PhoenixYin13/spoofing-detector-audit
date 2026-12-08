@@ -1,0 +1,20 @@
+arm E pre-registration fingerprint taken 2026-12-07T23:45:16+00:00, before the first arm E session
+results/E.csv and logs/arm_E.txt do not exist at this time
+PRE_REG_ARM_E.md sha256[:16] 7bfa49d3fc2b3338
+frozen files of the main study (must equal the values in PRE_REG_SPOOF.md):
+   detector.py                e0b9e5105726721b  unchanged
+   simulator.py               026f9f5dfcd768b5  unchanged
+   run_arm.py                 48af831994193f44  unchanged
+   analysis.py                4894ff57758eb026  unchanged
+   config.py                  e2f25d8c6d37327a  unchanged
+   calibration_primary.json   4916087a00c545df  unchanged
+   step2_gate.py              27e0e2da8c64127a  unchanged
+   PRE_REG_SPOOF.md           6ee91fd0468a74b4  unchanged
+files of arm E, frozen now:
+   simulator_E.py             0f73b81b757edd62
+   run_arm_E.py               92a557a4f2ce6ec3
+   analysis_E.py              d2655f8370770163
+   predict_arm_E.py           07f545fec46cda3c
+   PRE_REG_ARM_E.md           7bfa49d3fc2b3338
+manifest: 78 files hashed (every file in results/ and logs/, and every document, script and calibration file) -> logs/prereg_E_manifest.json
+RESULT: frozen files of the main study are unchanged

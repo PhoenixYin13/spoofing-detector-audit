@@ -1,0 +1,41 @@
+=== Analysis of arm E, 2026-12-07T18:47:39 ===
+arm E file results/E.csv: 500 sessions, seeds 7000000..7000499
+threshold z* from stored arm A (1% of its 1000 sessions above it): 46.505
+bootstrap: 2000 resamples of sessions within arms (A, B, D_trad, D_layer, E), seed 20261207; the threshold is re-derived from the resampled arm A each time
+
+--- PRIMARY: session alarm rate of arm E at z* ---
+   E          237/500  =  47.40%  [95% 33.60, 62.00]   ratio to A 47.40 [35.19, 68.00]
+   stored, unchanged: A 10/1000 = 1.00%; B 4/500 = 0.80%; D_trad 499/500; D_layer 401/500; D pooled 900/1000 = 90.00%
+   E - B        =  +46.60 points  [95% +33.40, +61.20]
+   D pooled - E =  +42.60 points  [95% +28.00, +56.30]
+   AUC(E vs B)       = 0.9820  [95% 0.9738, 0.9891]
+   AUC(D_trad vs E)  = 0.8947  [95% 0.8745, 0.9142]
+   AUC(D_layer vs E) = 0.8039  [95% 0.7708, 0.8369]
+reading stated in advance: ABOVE 10%: by the reading stated in advance the report's conclusion strengthens (legitimate large orders trip the detector in a crash)
+   whole 95% interval above 10%: True; whole 95% interval below 2%: False
+
+--- Predictions logged before the run (logs/arm_E_prediction.txt) against the result ---
+   alarm rate: observed 47.4%; idealised arithmetic 33.8%; calibrated on stored D_trad 47.2%
+   inside the band stated in advance (30% to 52%): True
+   1 order(s): observed 59/173 = 34.1%; arithmetic 30.0%; calibrated 36.9%
+   2 order(s): observed 81/158 = 51.3%; arithmetic 37.9%; calibrated 51.0%
+   3 order(s): observed 97/169 = 57.4%; arithmetic 33.4%; calibrated 53.7%
+   largest order 100-149 units: observed 2/142 = 1.4%; arithmetic 0.4%; calibrated 1.5%
+   largest order 150-171 units: observed 17/104 = 16.3%; arithmetic 3.9%; calibrated 24.0%
+   largest order 172-200 units: observed 218/254 = 85.8%; arithmetic 69.1%; calibrated 87.0%
+   median session score: observed 46.2; arithmetic 44.2; calibrated 46.0
+
+--- Descriptives ---
+session score quantiles (median, 90%, 99%, max): 46.23 53.59 59.16 87.80
+what produced the top interval: all sessions {'rebal': 491, 'bg': 9}; alarmed sessions {'rebal': 236, 'bg': 1}
+alarms when the rebalancing orders' own momentum is removed from the series: 4/500 = 0.80%
+number of orders per session: {1: 173, 2: 158, 3: 169}; mean order size 149.8; mean of the largest order per session 164.7
+sessions with at least one rebalancing order (partly) executed: 164/500; alarm rate there 49.4%, otherwise 46.4%; orders executed in full: 87 of 996
+records of the rebalancing orders per session: 3.81, of which in the passive band 3.48
+top interval between 150 s before and 330 s after the forced sale: 98.4% of sessions; among alarmed sessions 99.6%
+crash regime as in arm B: median instantaneous bid fall 58 ticks (B: 70); records per session 250,173 (B: 250,213); mean sd of passive momentum 2,070 (B: 1,898; D_trad: 2,034)
+alarm rate if every rebalancing order were rescaled (exact where no order was executed): x 0.25: 0.60%, x 0.5: 0.60%, x 1.0: 47.40%, x 2.0: 100.00%
+baselines at their own 1% thresholds from stored arm A (alarm rates E / B / D pooled):
+   order-size Z-score     z* 49.63: 1.20% / 1.00% / 1.20%
+   cancel-to-trade ratio  z* 15.92: 0.00% / 0.00% / 0.00%
+   book imbalance         z* 4.442: 56.40% / 70.20% / 58.60%

@@ -1,0 +1,16 @@
+arm E integrity check, 2026-12-07T23:52:46+00:00; manifest taken 2026-12-07T23:45:16+00:00
+files in the manifest: 78; changed or missing since then: 3
+   stored result files (results/) changed: 0
+   changed: logs/check_report_numbers.txt
+   changed: REPORT_SPOOFING.md
+   changed: prereg_E_fingerprint.py
+new files since the manifest: 9
+   new: results/E.csv
+   new: results/summary_E.json
+   new: logs/analysis_E.txt
+   new: logs/arm_E.txt
+   new: logs/posthoc_E.txt
+   new: logs/verify_E.txt
+   new: REPORT_SPOOFING_ADDENDUM_E.md
+   new: posthoc_E.py
+   new: verify_E.py

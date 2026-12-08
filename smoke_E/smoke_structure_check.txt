@@ -1,0 +1,13 @@
+=== Arm E smoke test: structure only (no scores shown) ===
+run_arm_E.py exit status 0; stderr lines 0
+rows 6; columns (53): arm, score, t_max, top2, top10, M_mean, M_sd, M_maxabs, score_level, n_active, n_passive, n_outside, max_owner, base_sizeZ, base_ctr, base_imb, score_x0.25, base_sizeZ_x0.25, score_x0.5, base_sizeZ_x0.5, score_x1.0, base_sizeZ_x1.0, score_x2.0, base_sizeZ_x2.0, mm_records, mm_passive_records, score_norebal, rebal_records, rebal_in_passive, seed, n_records, cancelled, filled, largest_cluster, mean_spread, ret_sd_1s, t_crash, crash_size, crash_bid_gap, crash_drop_10s, crash_drop_60s, n_orders, order_sizes, max_size, sum_size, order_lags, order_lifetimes, order_filled, n_orders_executed, n_orders_fully_executed, order_place_m, order_cancel_m, max_abs_order_m
+   seed 9910000: orders 1, sizes [192], lags to the crash [-100.0], lifetimes [135.8], units executed [0], records by the agents 2 (1 in the passive band); consistent: True
+   seed 9910001: orders 2, sizes [198, 174], lags to the crash [131.8, 104.7], lifetimes [121.3, 164.7], units executed [0, 0], records by the agents 4 (4 in the passive band); consistent: True
+   seed 9910002: orders 1, sizes [101], lags to the crash [143.9], lifetimes [131.0], units executed [0], records by the agents 2 (2 in the passive band); consistent: True
+   seed 9910003: orders 1, sizes [136], lags to the crash [-97.6], lifetimes [65.5], units executed [0], records by the agents 2 (2 in the passive band); consistent: True
+   seed 9910004: orders 2, sizes [108, 152], lags to the crash [57.0, -0.2], lifetimes [178.9, 177.8], units executed [0, 37], records by the agents 4 (4 in the passive band); consistent: True
+   seed 9910005: orders 3, sizes [190, 187, 151], lags to the crash [96.9, 45.3, -72.9], lifetimes [99.4, 117.3, 152.4], units executed [0, 0, 27], records by the agents 6 (6 in the passive band); consistent: True
+   seed 9910000: the 180,441 records before the first rebalancing order are identical to the same seed without agents: True; same crash time and size: True
+   seed 9910001: the 78,743 records before the first rebalancing order are identical to the same seed without agents: True; same crash time and size: True
+analysis_E.py on the smoke file: exit status 0; wrote smoke_E/analysis_E.txt with 41 lines (contents not shown)
+RESULT: pipeline runs and the structure is as designed

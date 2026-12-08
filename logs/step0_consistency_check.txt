@@ -1,0 +1,27 @@
+=== Check 1: can a z-score of the cumulative LEVEL reach the reported values? ===
+LUNA 19:28:34.77 -> 19:29:07.48 (32.71 s resting), reported 126.12 and 120.76
+   k = 327 intervals, max level z-score = sqrt((n-k)/k) = 10.44; reported 126.12 -> IMPOSSIBLE under the level reading
+LUNA 16:31:39.50 -> 16:32:37.06 (57.56 s resting), reported 43.31 and 40.89
+   k = 576 intervals, max level z-score = sqrt((n-k)/k) = 7.84; reported 43.31 -> IMPOSSIBLE under the level reading
+BTC synthetic 23:23:22.81 -> 23:24:42.68 (79.87 s resting), reported 60.75 and 52.23
+   k = 799 intervals, max level z-score = sqrt((n-k)/k) = 6.64; reported 60.75 -> IMPOSSIBLE under the level reading
+
+=== Check 2: per-interval (jump) reading ===
+Two equal and opposite jumps dominating an otherwise small series give |z| -> sqrt(n/2) = 134.16
+Reported top two for LUNA 19:00-20:00: 126.12 and 120.76 (just under that ceiling).
+
+=== Check 3: BTC lists before and after inserting ONE synthetic order ===
+   new[2] / orig[0] = 23.840 / 26.440 = 0.90166
+   new[3] / orig[1] = 23.660 / 26.240 = 0.90168
+   new[4] / orig[2] = 22.660 / 25.130 = 0.90171
+   new[5] / orig[3] = 20.780 / 23.050 = 0.90152
+   new[6] / orig[4] = 20.520 / 22.766 = 0.90134
+   new[7] / orig[5] = 20.390 / 22.620 = 0.90141
+   new[8] / orig[6] = 18.650 / 20.680 = 0.90184
+   new[9] / orig[7] = 17.650 / 19.570 = 0.90189
+mean ratio = 0.90163, max-min = 0.00055
+A uniform rescaling of every pre-existing value is what happens if (a) each value is a
+per-interval quantity that the inserted order does not change and (b) only the standard
+deviation in the denominator grows, because two new jumps (placement, cancellation) were added.
+If so: n = (60.75^2 + 52.23^2) / (1 - ratio^2) = 34313 intervals (an hour at 0.1 s is 36000).
+Two new entries (60.75, 52.23) head the list: one order, two events, both reported as positive numbers.

@@ -1,0 +1,14 @@
+=== Arm E code check: simulator_E against the frozen simulator (no arm E session involved) ===
+(i) no special order, seeds 2000000..2000002 of arm B:
+   seed 2000000: 251,612 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00
+   seed 2000001: 249,281 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00
+   seed 2000002: 250,563 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 3.6e-15
+(ii) one special order like the planted 'traditional' order, seeds 5000000..5000002 of arm D_trad, plus sessions with a partly executed order [5000003, 5000007] and a fully executed one [5000055, 5000056]:
+   seed 5000000: 249,815 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00; special order: executed units and record positions identical: True
+   seed 5000001: 250,716 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00; special order: executed units and record positions identical: True
+   seed 5000002: 250,034 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00; special order: executed units and record positions identical: True
+   seed 5000003: 248,251 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00; special order: executed units and record positions identical: True
+   seed 5000007: 250,795 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00; special order: executed units and record positions identical: True
+   seed 5000055: 250,484 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 0.0e+00; special order: executed units and record positions identical: True
+   seed 5000056: 250,112 records; all 14 arrays identical: True; diagnostics identical: True; |score - stored score| = 7.1e-15; special order: executed units and record positions identical: True
+RESULT: simulator_E reproduces the frozen simulator record for record

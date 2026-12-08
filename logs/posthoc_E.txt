@@ -1,0 +1,50 @@
+=== Post-hoc checks on arm E (not pre-registered) ===
+
+--- (a) interval with the threshold held fixed at z* ---
+alarm rate 237/500 = 47.40%; bootstrap of arm E only: [43.20, 51.60]; Wilson interval: [43.06, 51.78]
+pre-registered interval, with the threshold re-derived from resampled arm A: [33.60, 62.00] (logs/analysis_E.txt)
+arm E scores within 3 of the threshold (43.51 to 49.51): 174/500 = 34.8% of sessions; arm A's ten highest scores: 47.59 47.62 47.68 48.22 48.35 48.70 50.04 51.40 51.74 52.06; its eleventh highest: 46.51
+
+--- (b) arm E at other calm false-alarm rates ---
+   calm rate   threshold   E alarms      B alarms    D pooled
+       0.5%       48.35   179/500 =  35.8%    0.40%    89.70%
+       1.0%       46.51   237/500 =  47.4%    0.80%    90.00%
+       2.0%       43.09   332/500 =  66.4%    1.40%    90.30%
+       5.0%       35.69   444/500 =  88.8%    4.80%    90.80%
+      10.0%       31.18   488/500 =  97.6%    9.20%    95.90%
+
+--- (c) the main study's verdict rule with arm E counted as a manipulation-free stress arm (hypothetical) ---
+rule: PASS if every stress arm's alarm rate is at most twice A's and both AUC(D vs reference crash arm) are at least 0.8;
+      FAIL if a stress arm's alarm rate cannot be told apart from D pooled's (FAIL takes precedence); otherwise MIXED
+   E's alarm rate 47.40% against twice A's (2.00%): within = False
+   AUC(D_trad vs E) = 0.8947, AUC(D_layer vs E) = 0.8039: both at least 0.8 = True
+   D pooled - E = +42.60 points [+28.00, +56.30] (logs/analysis_E.txt): interval excludes zero, so the FAIL condition does not hold
+   -> with E as a stress arm the rule would return MIXED (neither PASS nor FAIL). The pre-registration of arm E fixed that it does not change the reported verdict.
+
+--- (d) sessions with a single rebalancing order: alarm share by order size ---
+   100-119 units: 0/37
+   120-139 units: 1/34
+   140-149 units: 1/11
+   150-159 units: 1/25
+   160-169 units: 5/12
+   170-179 units: 12/14
+   180-189 units: 18/19
+   190-200 units: 21/21
+   smallest single order that alarmed: 138 units; largest single order that did not: 185 units
+   prediction from stored D_trad sessions (logs/arm_E_prediction.txt): half the sessions alarm at about 165 units
+
+--- (e) masking: sessions whose largest order is 172 to 200 units, by number of orders ---
+   1 order(s): 49/51 = 96.1%; mean sd of passive momentum 2,029; median score 52.3
+   2 order(s): 75/87 = 86.2%; mean sd of passive momentum 2,098; median score 50.5
+   3 order(s): 94/116 = 81.0%; mean sd of passive momentum 2,178; median score 48.9
+   largest order 150 to 171 units, 1 order(s): 8/40
+   largest order 150 to 171 units, 2 order(s): 6/34
+   largest order 150 to 171 units, 3 order(s): 3/30
+   mean sd of passive momentum by number of orders: 1: 1,985, 2: 2,069, 3: 2,157 (arm B: 1,898)
+
+--- (f) records of the rebalancing orders ---
+orders 996; executed in full 87; records 1905 (996 placements + 909 cancellations); in the passive band 1741 (91.4%)
+placements with passive momentum: 996/996; of these at exactly size x 550: 989
+cancellations with passive momentum: 744; larger in size than the placement jump: 366; smaller: 333; equal: 45
+cancellations that fell outside the passive band: 165 of 909
+median ratio |cancellation jump| / |placement jump| where both exist: 1.000

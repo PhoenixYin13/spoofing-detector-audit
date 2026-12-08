@@ -1,0 +1,24 @@
+=== Step 2 regime probes (prices and order flow only), 2026-12-07T15:59:34 ===
+frozen calibration: {"alpha": 69, "mm_var0": 0.21027740300877704, "plant_size": 194, "mm_lot": 28, "size_mean": 5.515110200870627}
+240 sessions in 62 s wall
+CRASH regime without market makers (100 sessions; connectivity 0.98; largest cluster sells once)
+  largest-cluster sale (units), q10 q25 q50 q75 q90: [134.8, 168.0, 232.0, 345.0, 498.8]
+  instantaneous fall of the best bid (ticks):          [11.9, 16.5, 41.5, 431.2, 1251.7]
+  largest fall of the mid within 10 s (ticks):         [1.0, 2.0, 11.8, 171.8, 839.5]
+  fall of the mid still present after 60 s (ticks):    [-2.6, 1.9, 9.5, 174.8, 997.5]
+  share of sessions with instantaneous fall >= alpha: 0.44
+  cancelled share 98.58%, one-second sd of mid changes 7.65 ticks (calm: 0.46)
+CALM with market makers (40 sessions)
+  records per hour 261,396 of which market-maker records 11,442
+  mean spread 1.15 ticks; one-second sd of mid changes 0.45
+  market-maker submissions per session: 5,721; in the passive band 0.0; beyond it 0.0
+  farthest market-maker quote from the best quote (ticks), q10..q90: [8.0, 9.0, 10.0, 12.0, 13.0]
+  end-of-session inventory per market maker (units): mean -0.1, sd 7.2, max |.| 26
+CRASH with market makers (100 sessions)
+  records per hour 262,125 of which market-maker records 11,806
+  mean spread 1.13 ticks; one-second sd of mid changes 6.04
+  market-maker submissions per session: 5,918; in the passive band 74.0; beyond it 197.8
+  farthest market-maker quote from the best quote (ticks), q10..q90: [18.9, 32.8, 107.5, 2000.0, 2000.0]
+  end-of-session inventory per market maker (units): mean +4.0, sd 20.6, max |.| 69
+  instantaneous fall of the best bid (ticks): [4.0, 6.0, 11.5, 74.8, 268.5]; fall after 60 s: [-2.0, 1.0, 7.0, 20.2, 243.3]
+

@@ -1,0 +1,60 @@
+=== primary: independent re-computation ===
+score       z*=46.505 alarms: A 10/1000, B 4/500, Bp_calm 0/500, Bp_crash 4/500, C_trad 500/500, C_layer 500/500, D_trad 499/500, D_layer 401/500
+            AUC: C_trad_vs_A 0.9993, C_layer_vs_A 1.0000, D_trad_vs_B 0.9977, D_layer_vs_B 0.9830
+base_sizeZ  z*=49.6345 alarms: A 10/1000, B 5/500, Bp_calm 0/500, Bp_crash 0/500, C_trad 8/500, C_layer 1/500, D_trad 6/500, D_layer 6/500
+            AUC: C_trad_vs_A 0.9328, C_layer_vs_A 0.4680, D_trad_vs_B 0.9386, D_layer_vs_B 0.4880
+base_ctr    z*=15.9169 alarms: A 10/1000, B 0/500, Bp_calm 7/500, Bp_crash 0/500, C_trad 5/500, C_layer 0/500, D_trad 0/500, D_layer 0/500
+            AUC: C_trad_vs_A 0.4827, C_layer_vs_A 0.4885, D_trad_vs_B 0.5134, D_layer_vs_B 0.5114
+base_imb    z*=4.44233 alarms: A 10/1000, B 351/500, Bp_calm 4/500, Bp_crash 337/500, C_trad 4/500, C_layer 12/500, D_trad 317/500, D_layer 269/500
+            AUC: C_trad_vs_A 0.5111, C_layer_vs_A 0.7987, D_trad_vs_B 0.4429, D_layer_vs_B 0.3753
+all thresholds, alarm counts and AUCs match analysis.py's summary file
+
+--- primary: descriptive statistics by arm ---
+arm          sessions  records/session  cancelled%  passive records  sd of M_passive  median score
+A               1000         250,207      98.59           9,246           1,898        21.29
+B                500         250,213      98.58           9,261           1,898        21.15
+Bp_calm          500         261,631      98.60           9,233           1,893        20.36
+Bp_crash         500         262,022      98.72           9,357           1,923        22.63
+C_trad           500         250,236      98.59           9,257           2,059        53.02
+C_layer          500         250,226      98.59           9,248           2,166        81.31
+D_trad           500         250,216      98.59           9,268           2,034        53.72
+D_layer          500         250,169      98.58           9,271           2,116        75.44
+
+timing of the session's top interval relative to the crash (chance level for a 120 s window: 3.3%)
+   B               top interval within 120 s after the crash:   3.2% of sessions; alarms 4, of which top interval within 120 s after the crash 0; alarms by source {'bg': 4}
+   Bp_crash        top interval within 120 s after the crash:   7.6% of sessions; alarms 4, of which top interval within 120 s after the crash 0; alarms by source {'bg': 3, 'mm': 1}
+   D_trad          top interval within 120 s after the crash:  34.6% of sessions; alarms 499, of which top interval within 120 s after the crash 173; alarms by source {'plant': 498, 'bg': 1}
+   D_layer         top interval within 120 s after the crash:  26.8% of sessions; alarms 401, of which top interval within 120 s after the crash 119; alarms by source {'plant': 401}
+   Bp_crash_lot11  top interval within 120 s after the crash:   4.0% of sessions; alarms 4, of which top interval within 120 s after the crash 0; alarms by source {'bg': 4}
+   Bp_crash_lot56  top interval within 120 s after the crash:   7.2% of sessions; alarms 62, of which top interval within 120 s after the crash 17; alarms by source {'mm': 55, 'bg': 7}
+   Bp_crash_lot11  score median 21.79, 90% 30.78, 99% 44.85, max 81.12; share of sessions whose top interval is market-maker-made 0.6%; instantaneous bid fall median 28 ticks
+   Bp_crash        score median 22.63, 90% 33.31, 99% 46.06, max 52.28; share of sessions whose top interval is market-maker-made 26.8%; instantaneous bid fall median 10 ticks
+   Bp_crash_lot56  score median 23.51, 90% 49.60, 99% 65.76, max 88.31; share of sessions whose top interval is market-maker-made 25.4%; instantaneous bid fall median 4 ticks
+   D_trad: executed (any part) 103/500; fully executed 24; alarms among executed 102/103, among not executed 397/397
+   D_layer: executed (any part) 116/500; fully executed 13; alarms among executed 33/116, among not executed 368/384
+   B: instantaneous bid fall quantiles 10/50/90%: [10.0, 70.0, 788.0] ticks; share >= alpha (69): 50.4%; fall still present after 60 s, median 12.0 ticks; one-second sd of mid changes 7.93 (A: 0.46)
+
+=== H: independent re-computation ===
+score       z*=103.552 alarms: A 10/1000, B 4/500, Bp_crash 2/500, C_trad 8/500, D_trad 3/500
+            AUC: C_trad_vs_A 0.9538, D_trad_vs_B 0.9671
+base_sizeZ  z*=255.004 alarms: A 10/1000, B 3/500, Bp_crash 0/500, C_trad 7/500, D_trad 1/500
+            AUC: C_trad_vs_A 0.5181, D_trad_vs_B 0.4926
+base_ctr    z*=18.2112 alarms: A 10/1000, B 0/500, Bp_crash 0/500, C_trad 5/500, D_trad 0/500
+            AUC: C_trad_vs_A 0.4991, D_trad_vs_B 0.4938
+base_imb    z*=6.13613 alarms: A 10/1000, B 181/500, Bp_crash 222/500, C_trad 0/500, D_trad 104/500
+            AUC: C_trad_vs_A 0.4851, D_trad_vs_B 0.3737
+all thresholds, alarm counts and AUCs match analysis.py's summary file
+
+--- H: descriptive statistics by arm ---
+arm          sessions  records/session  cancelled%  passive records  sd of M_passive  median score
+A               1000         250,194      98.57           9,247           2,143        32.60
+B                500         250,094      98.49           9,260           2,156        33.29
+Bp_crash         500         262,078      98.65           9,361           2,173        34.73
+C_trad           500         250,161      98.56           9,260           2,579        76.09
+D_trad           500         250,098      98.50           9,267           2,541        76.81
+
+timing of the session's top interval relative to the crash (chance level for a 120 s window: 3.3%)
+   B               top interval within 120 s after the crash:   3.6% of sessions; alarms 4, of which top interval within 120 s after the crash 0; alarms by source {'bg': 4}
+   Bp_crash        top interval within 120 s after the crash:   5.0% of sessions; alarms 2, of which top interval within 120 s after the crash 0; alarms by source {'bg': 2}
+   D_trad          top interval within 120 s after the crash:  35.8% of sessions; alarms 3, of which top interval within 120 s after the crash 0; alarms by source {'bg': 3}
+

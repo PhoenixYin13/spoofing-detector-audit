@@ -1,0 +1,8 @@
+=== check of numbers in REPORT_SPOOFING.md against 35 source files ===
+numeric tokens in the document (outside code spans): 945
+tokens accepted as derived values: 26 (listed in check_report_numbers.py with their derivation)
+tokens found in neither a source file nor the derived list: 0
+=== check of numbers in CORRECTIONS_2026-12-07.md against 35 source files ===
+numeric tokens in the document (outside code spans): 294
+tokens accepted as derived values: 26 (listed in check_report_numbers.py with their derivation)
+tokens found in neither a source file nor the derived list: 0

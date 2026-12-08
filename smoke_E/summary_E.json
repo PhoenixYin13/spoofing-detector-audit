@@ -1,0 +1,51 @@
+{
+ "zstar": 46.50504237171496,
+ "n": 6,
+ "alarms": 3,
+ "point": {
+  "rate_E": 0.5,
+  "E_minus_B": 0.492,
+  "D_minus_E": 0.4,
+  "ratio_E_to_A": 50.0,
+  "auc_E_vs_B": 0.97,
+  "auc_Dtrad_vs_E": 0.9836666666666667,
+  "auc_Dlayer_vs_E": 0.8336666666666667
+ },
+ "ci": {
+  "rate_E": [
+   0.0,
+   0.8333333333333334
+  ],
+  "E_minus_B": [
+   -0.002,
+   0.8313333333333334
+  ],
+  "D_minus_E": [
+   0.055641666666666645,
+   0.887
+  ],
+  "ratio_E_to_A": [
+   0.0,
+   95.3571428571422
+  ],
+  "auc_E_vs_B": [
+   0.9333333333333333,
+   0.994675
+  ],
+  "auc_Dtrad_vs_E": [
+   0.9546583333333334,
+   1.0
+  ],
+  "auc_Dlayer_vs_E": [
+   0.7763333333333333,
+   0.8980083333333333
+  ]
+ },
+ "reading": "ABOVE 10%: by the reading stated in advance the report's conclusion strengthens (legitimate large orders trip the detector in a crash)",
+ "predicted_arithmetic": 0.337935,
+ "predicted_calibrated": 0.47178,
+ "alarms_by_owner": {
+  "rebal": 3
+ },
+ "alarms_without_orders": 0
+}

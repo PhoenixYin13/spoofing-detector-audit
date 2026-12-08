@@ -1,0 +1,24 @@
+=== Post-hoc checks (not pre-registered) ===
+--- primary ---
+(a) threshold from all 1,000 A sessions: 46.505; from the first 500 only: 47.590
+    alarm rate of the second 500 A sessions at the first-half threshold: 4/500 = 0.80%
+    B               alarms at first-half threshold 3/500 = 0.60%   (at the pre-registered threshold 4/500)
+    Bp_calm         alarms at first-half threshold 0/500 = 0.00%   (at the pre-registered threshold 0/500)
+    Bp_crash        alarms at first-half threshold 3/500 = 0.60%   (at the pre-registered threshold 4/500)
+    C_trad          alarms at first-half threshold 500/500 = 100.00%   (at the pre-registered threshold 500/500)
+    C_layer         alarms at first-half threshold 500/500 = 100.00%   (at the pre-registered threshold 500/500)
+    D_trad          alarms at first-half threshold 499/500 = 99.80%   (at the pre-registered threshold 499/500)
+    D_layer         alarms at first-half threshold 400/500 = 80.00%   (at the pre-registered threshold 401/500)
+    Bp_crash_lot11  alarms at first-half threshold 4/500 = 0.80%   (at the pre-registered threshold 4/500)
+    Bp_crash_lot56  alarms at first-half threshold 58/500 = 11.60%   (at the pre-registered threshold 62/500)
+(b) mean sd of per-interval passive momentum in A: 1,898; z* x sd = 88,267; equivalent single order at the planted position: 160 units = 29 x mean order size (planted order: 194 units = 35.2 x mean)
+    approximation: uses the mean sd of calm sessions and ignores that a large order raises its own session's sd
+--- heavy-tailed sizes ---
+(a) threshold from all 1,000 A sessions: 103.552; from the first 500 only: 104.186
+    alarm rate of the second 500 A sessions at the first-half threshold: 4/500 = 0.80%
+    B               alarms at first-half threshold 4/500 = 0.80%   (at the pre-registered threshold 4/500)
+    Bp_crash        alarms at first-half threshold 1/500 = 0.20%   (at the pre-registered threshold 2/500)
+    C_trad          alarms at first-half threshold 7/500 = 1.40%   (at the pre-registered threshold 8/500)
+    D_trad          alarms at first-half threshold 3/500 = 0.60%   (at the pre-registered threshold 3/500)
+(b) mean sd of per-interval passive momentum in A: 2,143; z* x sd = 221,912; equivalent single order at the planted position: 403 units = 61 x mean order size (planted order: 335 units = 50.4 x mean)
+    approximation: uses the mean sd of calm sessions and ignores that a large order raises its own session's sd

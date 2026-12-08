@@ -1,0 +1,17 @@
+=== Reproducibility spot check: first three seeds of each listed arm, re-simulated and compared with results/*.csv ===
+   A               seeds 1000000..1000002: largest relative difference over 8 columns = 1.51e-16  identical
+   B               seeds 2000000..2000002: largest relative difference over 8 columns = 1.58e-16  identical
+   Bp_calm         seeds 3000000..3000002: largest relative difference over 8 columns = 1.56e-16  identical
+   Bp_crash        seeds 3100000..3100002: largest relative difference over 8 columns = 1.83e-16  identical
+   Bp_crash_lot56  seeds 3300000..3300002: largest relative difference over 8 columns = 1.28e-16  identical
+   C_trad          seeds 4000000..4000002: largest relative difference over 8 columns = 1.79e-16  identical
+   D_layer         seeds 5100000..5100002: largest relative difference over 8 columns = 1.44e-16  identical
+   H_A             seeds 6000000..6000002: largest relative difference over 8 columns = 1.36e-16  identical
+   H_C_trad        seeds 6300000..6300002: largest relative difference over 8 columns = 1.12e-16  identical
+RESULT: all re-simulated sessions match the stored results
+
+=== Detector check: detector.momentum against a plain Python loop over records (Eq. 6, Eqs. 1-4 with 2 alpha) ===
+   C_trad    seed 4000000: 250,826 records, 9,146 in the passive band (detector: 9,146); largest |difference| in per-interval momentum = 0; session score 52.2512; planted records' momentum: +106,700, -95,060
+   D_layer   seed 5100001: 249,464 records, 9,286 in the passive band (detector: 9,286); largest |difference| in per-interval momentum = 0; session score 84.6100; planted records' momentum: +61,110, +50,440, +39,770, +29,100, -61,110, -50,440, -39,770, -29,100
+   Bp_crash  seed 3100000: 261,379 records, 9,577 in the passive band (detector: 9,577); largest |difference| in per-interval momentum = 0; session score 27.4458
+RESULT: the loop and the vectorised detector agree

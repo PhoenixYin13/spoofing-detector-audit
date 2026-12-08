@@ -1,0 +1,5 @@
+=== Independent check of arm E ===
+(1) threshold 46.505 (exactly 10 of arm A's 1000 stored sessions above it); arm E sessions above it: 237/500 = 47.40%
+    seeds 7000000..7000499, 500 distinct
+(2) seeds 7000000..7000002 re-simulated: largest relative difference from the stored rows 1.54e-16  identical
+(3) all 500 sessions follow the pre-registered design (1 to 3 orders, sizes 100 to 200, placed within 150 s of the forced sale, lifetimes 60 to 180 s): True; orders 996; smallest size 100, largest 200, mean 149.8
